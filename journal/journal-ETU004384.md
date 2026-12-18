@@ -27,6 +27,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 8 | 18/12/2026 13h34 | 3 | Calcul de la pénalité, du remboursement et du reste dû (R13) | `29b0aa6` |  Rakoto, Ylang du 10 au 14/01/2027. Annulation le 27/12/2026, remboursement de 137 000 Ar. Le 03/01, pénalité de 136 800 Ar et remboursement de 200 Ar. Le 05/01, reste dû de 182 200 Ar. | Barème hors haute saison. |
 | 9 | 18/12/2026 13h46 | 3 | Barème d’annulation en haute saison (R14) | `c60c907` | Vanille du 10 au 15/08/2027. Annulations les 13/07, 28/07, 06/08 et 07/08. Pénalités respectives de 0 Ar, 1 020 600 Ar, 1 020 600 Ar et 1 458 000 Ar. | Les seuils sont doublés selon la saison de la nuit d’arrivée. |
 | 10 | 18/12/2026 14h06 | 3 | Intégration de l’annulation au formulaire | `373ba33` |  Une seconde annulation ou une annulation à la date du départ est refusée. Après annulation de Rakoto, Ylang du 10 au 14/01/2027 redevient disponible. | Le remboursement, la pénalité et la date sont enregistrés en base. |
+| 11 | 18/12/2026 16h03 | Bonus | Recherche d’une arrivée libre et déclencheur anti-chevauchement | `f384a78` | Vanille, 3 nuits à partir du 27/02/2027, première arrivée le 08/03. Deux insertions directes sur Ylang, seconde refusée avec `CHEVAUCHEMENT`. | Vérifications HTTP et SQLite sur des bases isolées. |
 
 ### Vérification du niveau 2 avant fusion
 
@@ -49,7 +50,7 @@ Les essais HTTP ont été rejoués sur une copie isolée, avec des données neuv
 | 1 | 15 cas du TP sur 15. Vanille est disponible à la réouverture le 08/03/2027. |
 | 2 | 9 devis chiffrés sur 9 et 3 cas de séjour minimal sur 3. |
 | 3 — Annulation | 7 cas chiffrés sur 7. Cinq contrôles supplémentaires confirment les refus et la remise en disponibilité après annulation. |
-| 3 — Réservation et concurrence | `POST /reserver` renvoie une erreur 500. La route ne calcule pas le devis avant l’appel et la méthode de réservation appelle `estLibre()` statiquement. Le script de concurrence s’arrête sur le chemin de l’autoloader. Le parcours complet reste à vérifier après correction. |
+| 3 — Réservation et concurrence | Sur `4498f75`, la route renvoyait une erreur 500 et le script ne démarrait pas. Après la correction `7154bb6`, le parcours complet a réussi. La première réservation aboutit, la seconde est refusée, puis l’annulation permet de réserver à nouveau. Le script de concurrence montre deux réservations sans verrou et une seule avec le verrou. |
 
 ## Relectures croisées
 

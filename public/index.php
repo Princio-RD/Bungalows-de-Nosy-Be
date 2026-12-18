@@ -7,6 +7,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Annulation;
 use Bungalows\Base;
 use Bungalows\Devis;
+use Bungalows\Disponibilite;
 use Bungalows\Reservation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -28,6 +29,7 @@ function page(array $extra = []): void
         'saisie' => [],
         'resultat' => null,
         'message' => null,
+        'recherche' => null,
     ]);
 }
 
@@ -54,6 +56,31 @@ function jourDuFormulaire(): string
 }
 
 Flight::route('GET /', fn () => page());
+
+Flight::route('POST /disponibilite', function (): void {
+    $data = Flight::request()->data;
+    $recherche = [
+        'id_bungalow' => (int) $data->id_bungalow,
+        'nuits' => (string) $data->nuits,
+        'debut' => (string) $data->debut,
+    ];
+    try {
+        $nuits = filter_var($recherche['nuits'], FILTER_VALIDATE_INT);
+        if ($nuits === false) {
+            throw new DomainException('Le nombre de nuits doit être un entier.');
+        }
+        $arrivee = (new Disponibilite(Base::ouvrir()))->prochaineArrivee(
+            $recherche['id_bungalow'], $nuits, $recherche['debut']
+        );
+        $recherche['resultat'] = $arrivee === null
+            ? 'Aucune arrivée libre dans l’année.'
+            : "Première arrivée libre le $arrivee.";
+    } catch (DomainException $exception) {
+        $recherche['erreur'] = $exception->getMessage();
+    }
+
+    page(['recherche' => $recherche]);
+});
 
 Flight::route('POST /devis', function (): void {
     $saisie = demande();
