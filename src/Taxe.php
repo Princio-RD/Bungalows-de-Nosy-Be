@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Bungalows;
 
+/** @var int Montant de la taxe par adulte et par nuit */
 final class Taxe
 {
     private const montant_adulte = 2000;
