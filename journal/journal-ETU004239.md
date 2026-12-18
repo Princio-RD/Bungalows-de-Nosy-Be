@@ -42,4 +42,4 @@ Les jeux d’essai cités ci-dessous ont été revérifiés sur la version actue
 |---|---|---|
 | 1 | `niveau-1` | `a37771c` |
 | 2 | `niveau-2` | `d5a4bb0` |
-| 3 | `niveau-3` | |
+| 3 | `niveau-3` |`7154bb6` |
