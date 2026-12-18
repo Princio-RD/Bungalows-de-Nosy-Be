@@ -4,7 +4,11 @@ declare(strict_types=1);
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
 
+use Bungalows\Annulation;
 use Bungalows\Base;
+use Bungalows\Devis;
+use Bungalows\Disponibilite;
+use Bungalows\Reservation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -25,6 +29,7 @@ function page(array $extra = []): void
         'saisie' => [],
         'resultat' => null,
         'message' => null,
+        'recherche' => null,
     ]);
 }
 
@@ -52,9 +57,76 @@ function jourDuFormulaire(): string
 
 Flight::route('GET /', fn () => page());
 
-// À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /devis          calcule et affiche le devis, ou les refus
-//   POST /reserver       enregistre la réservation
-//   POST /annuler/@id    annule une réservation
+Flight::route('POST /disponibilite', function (): void {
+    $data = Flight::request()->data;
+    $recherche = [
+        'id_bungalow' => (int) $data->id_bungalow,
+        'nuits' => (string) $data->nuits,
+        'debut' => (string) $data->debut,
+    ];
+    try {
+        $nuits = filter_var($recherche['nuits'], FILTER_VALIDATE_INT);
+        if ($nuits === false) {
+            throw new DomainException('Le nombre de nuits doit être un entier.');
+        }
+        $arrivee = (new Disponibilite(Base::ouvrir()))->prochaineArrivee(
+            $recherche['id_bungalow'], $nuits, $recherche['debut']
+        );
+        $recherche['resultat'] = $arrivee === null
+            ? 'Aucune arrivée libre dans l’année.'
+            : "Première arrivée libre le $arrivee.";
+    } catch (DomainException $exception) {
+        $recherche['erreur'] = $exception->getMessage();
+    }
+
+    page(['recherche' => $recherche]);
+});
+
+Flight::route('POST /devis', function (): void {
+    $saisie = demande();
+    $evaluation = Devis::preparer(Base::ouvrir(), $saisie, jourDuFormulaire());
+    $devis = $evaluation['devis'];
+
+    page([
+        'saisie' => $saisie,
+        'resultat' => [
+            'erreurs' => $evaluation['erreurs'],
+            'lignes' => $devis === null ? [] : Devis::lignes($devis),
+            'detail' => $devis['detail'] ?? [],
+            'reservable' => $devis !== null,
+        ],
+        'message' => $devis !== null ? ['type' => 'ok', 'texte' => 'Demande acceptable.'] : null,
+    ]);
+});
+
+Flight::route('POST /annuler/@id', function (string $id): void {
+    try {
+        $numero = filter_var($id, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        if ($numero === false) {
+            throw new DomainException('Réservation inconnue.');
+        }
+        $montants = Annulation::enregistrer(Base::ouvrir(), $numero, jourDuFormulaire());
+        $ar = static fn (int $montant): string => number_format($montant, 0, ',', ' ') . ' Ar';
+        $message = ['type' => 'ok', 'texte' => sprintf(
+            'Réservation annulée. Pénalité de %s. Remboursement de %s. Reste dû de %s.',
+            $ar($montants['penalite']),
+            $ar($montants['remboursement']),
+            $ar($montants['reste_du'])
+        )];
+    } catch (DomainException $exception) {
+        $message = ['type' => 'erreur', 'texte' => $exception->getMessage()];
+    }
+
+    page(['message' => $message]);
+});
+
+Flight::route('POST /reserver', function (): void {
+    $saisie = demande();
+    $reservation = Reservation::enregistrer(Base::ouvrir(), $saisie, jourDuFormulaire());
+    page([
+        'saisie' => $saisie,
+        'message' => ['type' => $reservation['ok'] ? 'ok' : 'erreur', 'texte' => $reservation['message']],
+    ]);
+});
 
 Flight::start();

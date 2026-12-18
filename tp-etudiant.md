@@ -166,12 +166,14 @@ Avant de coder, complétez ce tableau à la main :
 
 | Période 1 | Période 2 | Chevauchement ? |
 |---|---|---|
-| 10 → 14 janvier | 14 → 16 janvier | |
-| 10 → 14 janvier | 13 → 15 janvier | |
-| 10 → 20 janvier | 12 → 13 janvier | |
-| 10 → 12 janvier | 10 → 12 janvier | |
+| 10 → 14 janvier | 14 → 16 janvier | non |
+| 10 → 14 janvier | 13 → 15 janvier | oui |
+| 10 → 20 janvier | 12 → 13 janvier | oui |
+| 10 → 12 janvier | 10 → 12 janvier | oui |
 
 **Question 1.** Quelle condition unique, avec deux comparaisons, couvre les quatre cas ? Un dessin de deux segments sur une droite aide beaucoup.
+
+**Réponse.** Deux séjours se chevauchent si `arrivee1 < depart2 && arrivee2 < depart1`. Les comparaisons sont strictes parce que le jour du départ est exclu des nuits du séjour. Dans l’ordre du tableau, les réponses sont **non, oui, oui, oui**.
 
 ## Jeux d'essai
 
@@ -196,6 +198,8 @@ Réglez la « date du jour (simulation) » sur **2026-12-18**.
 | Vanille | 8 → 10 mars 2027 | 2 / 0 | Accepté (arrivée le jour de la réouverture) |
 
 **Question 2 (à noter dans `NOTES.md`).** Pourquoi la disponibilité doit-elle accepter une arrivée le jour d'un départ ? Donnez un exemple de la vie réelle.
+
+**Réponse.** Un client qui quitte le bungalow le 14 janvier au matin ne l’occupe plus la nuit du 14. Le personnel peut préparer le bungalow dans la journée et accueillir un autre client le soir même.
 
 ---
 
@@ -239,7 +243,11 @@ Date du jour simulée : **2026-12-18**, sauf indication. Les clients inconnus (a
 
 **Question 3.** Dans l'exemple C, la remise de fidélité est écartée. Dans l'exemple E, elle n'existe pas du tout. Expliquez la différence entre « non cumulable » (R10) et « non applicable » (R9).
 
+**Réponse.** Dans le cas C, les deux remises sont applicables. La règle de non-cumul retient la plus avantageuse, soit **10 % pour la longue durée** contre **8 % pour la fidélité**. Dans le cas E, la présence d’une nuit de haute saison exclut la remise de fidélité avant la comparaison.
+
 **Question 4.** Dans l'exemple F, la taxe est de 28 000 Ar pour 14 nuits. Pourquoi ?
+
+**Réponse.** La taxe est limitée aux sept premières nuits et s’applique uniquement aux adultes. Pour deux adultes, elle vaut `2 × 7 × 2 000 Ar = 28 000 Ar`.
 
 ---
 
@@ -281,10 +289,22 @@ Autres essais :
 
 **Question 5.** Une arrivée le 14 juillet 2027 (saison moyenne) et une arrivée le 15 juillet 2027 (haute saison), annulées 13 jours avant, ont des pénalités différentes (30 % et 70 %). Pourquoi ?
 
+**Réponse.** Le 14 juillet est en moyenne saison. À 13 jours de l’arrivée, la tranche de 7 à 13 jours donne une pénalité de **30 %**. Le 15 juillet est en haute saison, où les seuils sont doublés. À 13 jours, on tombe dans la tranche de 4 à 13 jours, soit **70 %**. Seule la saison de la nuit d’arrivée compte.
+
 **Question 6.** Pourquoi supprimer la ligne (`DELETE`) serait une erreur pour la gérante ? Citez deux informations perdues.
+
+**Réponse.** Un `DELETE` ferait perdre la date d’annulation et le montant remboursé. Le statut `ANNULEE` conserve cet historique et rend les nuits à nouveau disponibles.
 
 **Question 7.** Entre « vérifier la disponibilité » et « insérer », deux clients peuvent se croiser. Dessinez la séquence d'événements qui produit une double réservation, puis expliquez en quoi `BEGIN IMMEDIATE` l'empêche.
 
+**Réponse.** Sans transaction, A vérifie que le bungalow est libre → B le vérifie à son tour → A insère → B insère. Avec `BEGIN IMMEDIATE`, A prend le verrou d’écriture avant sa vérification. B attend ou reçoit un refus temporaire. Si B recommence après le `COMMIT` de A, sa vérification voit la réservation confirmée et refuse le chevauchement.
+- la double reservation sans verrou 
+      - Exemple : deux clients demandent Ylang pour le 10 → 13 avril 2027. Aucune transaction n'entoure les deux requetes. Chaque requête SQL est donc sa propre transaction très courte. La base ne garde aucun verrou entre la vérification et l'insertion.
+      - A t1, A lit 0 ligne en conflit. A t2, B lit aussi 0 ligne, car A n'a pas encore insere. A t3, A insère et valide. A t4, B insère à son tour : son contrôle date de t2, il est dejà perime. La base contient deux reservations CONFIRMEE pour les mêmes nuits.
+      -  Le problème : les étapes « lire » puis « écrire » ne forment pas un bloc. Rien n'empêche B de lire entre les deux.
+- Avec `BEGIM IMMEDIATE` : le verrou est pris avant la lecture
+      - B attent A tant que A n'a pas fait de commit
+      - B lit apres A 
 ---
 
 # 6. Bonus
@@ -298,6 +318,8 @@ Pour un bungalow, un nombre de nuits et une date de début de recherche, trouvez
 Écrivez dans un fichier `bonus-declencheur.sql` un **déclencheur** (`TRIGGER`) SQLite qui refuse l'insertion d'une réservation `CONFIRMEE` chevauchant une autre, avec le message `CHEVAUCHEMENT`. Même un `INSERT` écrit à la main ou par un autre programme est alors contrôlé. Montrez-le avec deux `INSERT` directs.
 
 **Question bonus.** Le déclencheur rend-il `BEGIN IMMEDIATE` inutile ? Argumentez.
+
+**Réponse.** Non. Le déclencheur empêche l’insertion d’une réservation confirmée qui chevauche une réservation confirmée existante, même avec un `INSERT` direct. La transaction `BEGIN IMMEDIATE` réunit la vérification de disponibilité, le recalcul du devis et l’insertion dans une seule opération. Les deux protections se complètent.
 
 ---
 
