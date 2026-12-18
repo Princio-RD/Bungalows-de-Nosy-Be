@@ -16,7 +16,7 @@
 - `Base` ouvre la connexion PDO à SQLite et initialise la base de démonstration.
 - `Dates` lit les dates, calcule les écarts et liste les nuits.
 - `Validation` vérifie les dates en premier, puis cumule les refus de capacité, de durée et de nombre d’adultes.
-- `Disponibilite` recherche un conflit avec une réservation confirmée ou une fermeture dans une requête paramétrée. L’option `ignorerId` permet d’exclure un séjour. La requête s’arrête au premier conflit, alors que le sujet demande un décompte.
+- `Disponibilite` compte les conflits avec les réservations confirmées et les fermetures dans une seule requête paramétrée. L’option `ignorerId` permet d’exclure un séjour.
 - `POST /devis` appelle ces contrôles et renvoie le résultat à la page d’accueil.
 
 ## Cas limites repérés (au moins 5)
@@ -29,8 +29,8 @@
 | 4 | R4 | Du 10/02 au 12/03/2027 avec 1 adulte | 30 nuits acceptées par la validation | Appel PHP à la validation |
 | 5 | R4 | Du 10/02 au 13/03/2027 avec 0 adulte | Deux refus, 31 nuits et aucun adulte | Appel PHP à la validation |
 | 6 | R2 | Vanille du 02/03 au 04/03/2027 | Indisponible pendant les travaux | Requête HTTP `POST /devis` |
-| 7 | R2 | Vanille du 08/03 au 10/03/2027 | Refus malgré la réouverture, une réservation de démonstration court jusqu’au 15/03 | Appel PHP sur une base SQLite en mémoire chargée avec `seed.sql` |
-| 8 | R2 | Vanille du 15/03 au 17/03/2027 | Accepté le jour du départ de la réservation précédente | Requête HTTP `POST /devis` |
+| 7 | R2 | Vanille du 08/03 au 10/03/2027 | Accepté le jour de la réouverture | Appel PHP sur une base SQLite en mémoire chargée avec `seed.sql` |
+| 8 | R2 | Ylang du 16/01 au 18/01/2027 | Accepté le jour du départ de la réservation précédente | Appel PHP sur une base SQLite en mémoire chargée avec `seed.sql` |
 
 ## Table de décision de l'annulation
 
