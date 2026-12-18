@@ -55,5 +55,5 @@ Cinq essais ont été rejoués par requête HTTP sur `POST /devis` pour Vanille,
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
 | 1 | `niveau-1` | `a37771c`|
-| 2 | `niveau-2` | |
+| 2 | `niveau-2` | `d5a4bb0` |
 | 3 | `niveau-3` | |
