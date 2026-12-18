@@ -26,6 +26,7 @@ Les heures et les hash ci-dessous proviennent de mes commits du 18 décembre 202
 | 2 | 11h38 | Codex | M’aider à renseigner mes journaux à partir des commits. | J’ai retenu un résumé des tâches et des essais. | J’ai demandé de limiter le journal IA aux principaux usages. | Références vérifiées dans Git. | `4f6b01c` (journal de bord) |
 | 3 | 12h50 à 13h22 | Codex | Avancer sur R5 à R7, puis intégrer le prix des nuits et le séjour minimal au devis. | J’ai retenu le calcul par nuit et les seuils de 1, 3 et 5 nuits. | J’ai fait un commit par règle, puis un commit séparé pour l’intégration. | Essais PHP aux bornes des saisons et requêtes HTTP sur `POST /devis`. | `11649eb`, `00999ab`, `7e6547c`, `73959b6` |
 | 4 | 13h34 | Codex | Ajouter le calcul des montants d’annulation (R13). | J’ai retenu le calcul de la pénalité sur le net et le calcul du remboursement ou du reste dû. | J’ai consacré un commit à R13 avant de passer à R14. | 10 tests PHP exécutés par Codex, dont les trois exemples de Rakoto et un cas d’arrondi. | `29b0aa6` |
+| 5 | 13h46 à 14h06 | Codex | Ajouter le barème de haute saison (R14) et intégrer l’annulation au formulaire. | J’ai retenu le doublement des seuils selon la nuit d’arrivée et la conservation de la réservation avec le statut `ANNULEE`. | J’ai fait un commit pour le barème puis un autre pour l’intégration. | Codex a testé les seuils en PHP, la mise à jour en SQLite et le refus d’un identifiant inconnu via HTTP. | `c60c907`, `373ba33` |
 
 ## Bilan personnel (trois à cinq lignes)
 
