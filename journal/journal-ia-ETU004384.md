@@ -1,8 +1,10 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** RAZAFINDRAZAKA Tiana Iavoniaina Nomenjanahary
+
+**Numéro étudiant :** ETU004384
+
+**Binôme avec :** RANDRIANASOLO Andrianaivo Princio (ETU004239)
 
 ## Règle
 
@@ -16,12 +18,12 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 ## Journal
 
-| N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
+Les heures et les hash ci-dessous proviennent de mes commits du 18 décembre 2026. Codex m'a aider dans le structure de code mais c'est moi  qui creer le nom des fonction et ces parametres.
+
+| N° | Heure | Outil | Ma demande | Réponse retenue | Mes choix | Vérification | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | | | | | | | |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
+| 1 | 11h25 à 11h30 | Codex | Développer la validation des dates, de la capacité, de la durée et du nombre d’adultes (R1, R3 et R4). | J’ai retenu les contrôles proposés dans `Validation.php`. | J’ai choisi d’avancer règle par règle et fait un commit par règle. | Exemples testés en PHP : 30 février refusé, 2 adultes et 5 enfants refusés pour 4 places, 31 nuits refusées. | `a2cf6f2`, `a738e39`, `b22c5d4` |
+| 2 | 11h38 | Codex | M’aider à renseigner mes journaux à partir des commits. | J’ai retenu un résumé des tâches et des essais. | J’ai demandé de limiter le journal IA aux principaux usages. | Références vérifiées dans Git. | `4f6b01c` (journal de bord) |
 
 ## Bilan personnel (trois à cinq lignes)
 
