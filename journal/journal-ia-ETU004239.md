@@ -1,0 +1,38 @@
+# Journal d'usage de l'IA individuel
+
+**Nom et prénom :** RANDRIANASOLO Andrianaivo Princio
+**Numéro étudiant :** ETU4239
+**Binôme avec :** RAZAFINDRAZAKA Tiana Iavoniaina Nomenjanahary (ETU4384)
+
+## Règle
+
+L'usage d'un assistant IA est **autorisé, à condition de le déclarer** dans ce journal. Vous restez responsable du code livré : vous devez pouvoir l'expliquer et le modifier en séance.
+
+À déclarer : chaque échange qui a influencé le code, les jeux d'essai, la table de décision, les notes ou les réponses aux questions. Une ligne par échange important (pas par message). Si vous n'avez pas utilisé d'IA, écrivez-le en une phrase dans la section « Journal ».
+
+## Mode d'emploi
+
+Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par exemple `journal/journal-ia-ETU1234.md`. Chaque personne du binôme tient son propre fichier. Validez-le et poussez-le avec le reste (`git push`) : il fait partie du dépôt public.
+
+## Journal
+
+| N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
+|---|---|---|---|---|---|---|---|
+| 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
+| 1 |12h01| Deepseek et deepseek flash | Donne moi la requete sql qui verifie un chevochement de date  | Modifiee | enleve la fonction `COALESCE` et ajoute un union entre la fermeture et le depart | jeux de donne avec un utilisateur | `3a751fe` |
+| 2 | 13h15 | deepseek et deepseek flash | Corrige les erreur de syntaxe dans le code et ajout des commentaire pour des balise des regle de gestion| garde | rien | verifie via les requet sql et des syntaxe |`d6c8bd5`|
+| 3 | 13h29 | deepseek et deepseek | Donne moi la formule generale pour le taxe via cette regle de gestion | garde| integration de la fonction  taxe sur flight  | tableau reservation pour 2 adulte | `bdcd87`|
+| 4 | 13h59 | deepseek et deepseek flash | Donne moi la formule de l'acompte et la fonction d'arrondissement sur php | modifier | remplacer la fonciton `ceil` en `intdiv` | donne de reservation de 15 jours | `3999c41` |
+| 5 | 14h30 | deepseek et deepseek flash | corrige les erreur de syntaxe dans les foncitons | garder| rien |  |`d7baee7` |
+| 6 |  |  | | | | | |
+
+## Bilan personnel (trois à cinq lignes)
+
+1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
+2. Une chose comprise grâce à elle :
+3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
+
+## Déclaration
+
+- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [ ] Je peux expliquer l'ensemble du code livré.
