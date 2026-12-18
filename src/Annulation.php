@@ -5,14 +5,15 @@ namespace Bungalows;
 
 final class Annulation
 {
-    /** Calcule les montants R13 hors haute saison pour des dates déjà validées. */
+    /** Calcule les montants R13 et R14 pour des dates déjà validées. */
     public static function calculer(string $arrivee, string $jourAnnulation, int $net, int $verse): array
     {
         $joursAvant = Dates::ecartJours($jourAnnulation, $arrivee);
+        $facteurSeuil = Tarification::coefficientSaison($arrivee) === 150 ? 2 : 1;
         $taux = match (true) {
-            $joursAvant >= 14 => 0,
-            $joursAvant >= 7 => 30,
-            $joursAvant >= 2 => 70,
+            $joursAvant >= 14 * $facteurSeuil => 0,
+            $joursAvant >= 7 * $facteurSeuil => 30,
+            $joursAvant >= 2 * $facteurSeuil => 70,
             default => 100,
         };
         $penalite = intdiv($net * $taux + 50, 100);
