@@ -24,4 +24,19 @@ final class Validation
 
         return [];
     }
+
+    /** R3 : deux enfants partagent une place, un enfant seul occupe une place. */
+    public static function verifierCapacite(int $adultes, int $enfants, int $capacite): array
+    {
+        if ($enfants < 0) {
+            return ["Le nombre d'enfants ne peut pas être négatif."];
+        }
+
+        $places = $adultes + intdiv($enfants + 1, 2);
+        if ($places > $capacite) {
+            return ["Capacité dépassée. Places nécessaires : $places. Places disponibles : $capacite."];
+        }
+
+        return [];
+    }
 }
