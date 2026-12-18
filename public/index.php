@@ -4,6 +4,7 @@ declare(strict_types=1);
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
 
+use Bungalows\Annulation;
 use Bungalows\Base;
 use Bungalows\Dates;
 use Bungalows\Disponibilite;
@@ -100,8 +101,28 @@ Flight::route('POST /devis', function (): void {
     ]);
 });
 
+Flight::route('POST /annuler/@id', function (string $id): void {
+    try {
+        $numero = filter_var($id, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        if ($numero === false) {
+            throw new DomainException('Réservation inconnue.');
+        }
+        $montants = Annulation::enregistrer(Base::ouvrir(), $numero, jourDuFormulaire());
+        $ar = static fn (int $montant): string => number_format($montant, 0, ',', ' ') . ' Ar';
+        $message = ['type' => 'ok', 'texte' => sprintf(
+            'Réservation annulée. Pénalité de %s. Remboursement de %s. Reste dû de %s.',
+            $ar($montants['penalite']),
+            $ar($montants['remboursement']),
+            $ar($montants['reste_du'])
+        )];
+    } catch (DomainException $exception) {
+        $message = ['type' => 'erreur', 'texte' => $exception->getMessage()];
+    }
+
+    page(['message' => $message]);
+});
+
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /reserver       enregistre la réservation
-//   POST /annuler/@id    annule une réservation
 
 Flight::start();
