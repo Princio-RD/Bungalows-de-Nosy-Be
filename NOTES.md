@@ -44,6 +44,10 @@ Les niveaux 1 et 2 sont intégrés. Au niveau 3, `POST /reserver` vérifie la de
 | 11 | R11 | Cas F du TP, Baobab pendant 14 nuits avec 2 adultes | Taxe de 28 000 Ar sur les 7 premières nuits | Requête HTTP `POST /devis` |
 | 12 | R12 | Cas A du TP, net de 612 000 Ar | Les 30 % du net (183 600 Ar) sont arrondis à 184 000 Ar | Requête HTTP `POST /devis` |
 | 13 | R12 | Cas G du TP, simulation au 26/02/2027 et arrivée le 01/03/2027 | Acompte de 2 340 000 Ar, égal au net | Requête HTTP `POST /devis` |
+| 14 | Bonus A | Vanille, 3 nuits à partir du 27/02/2027 | Première arrivée le 08/03/2027. Un séjour de trois nuits commencé le 27 février empiète sur la fermeture. | Requête HTTP `POST /disponibilite` |
+| 15 | Bonus A | Fermeture de Baobab du 01/01/2027 au 01/01/2028, recherche d’une nuit à partir du 01/01/2027 | Aucune arrivée dans les 365 jours de recherche | Base SQLite en mémoire |
+| 16 | Bonus B | Ylang, insertions confirmées du 10 au 13/04/2027 puis du 12 au 15/04/2027 | Première insertion acceptée, seconde refusée avec `CHEVAUCHEMENT` | Deux insertions SQL directes sur une base en mémoire |
+| 17 | Bonus B | Ylang, arrivée le 13/04/2027 après une réservation qui part le même jour | Insertion acceptée | Insertion SQL directe sur une base en mémoire |
 
 Les neuf devis chiffrés du TP (A à H, dont D2) et les trois cas de séjour minimal ont été vérifiés par requête HTTP. Les corrections de disponibilité ont ensuite été vérifiées sur une base SQLite neuve en mémoire. Une base locale déjà créée peut encore contenir les anciennes réservations de démonstration.
 
@@ -78,6 +82,6 @@ Deux requêtes HTTP ont confirmé la correction, avec un séjour accepté et un 
 
 ## Bonus
 
-- La recherche de la prochaine arrivée libre essaie les dates de départ de recherche dans l’ordre, sur 365 jours. Elle accepte des séjours de 1 à 30 nuits et tient compte des réservations confirmées et des fermetures. La dernière nuit du séjour peut se trouver au-delà de la fenêtre de recherche, qui porte sur les dates d’arrivée.
+- Sur la page d’accueil, le formulaire « Prochaine arrivée libre » demande le bungalow, le nombre de nuits et la date de début de recherche. Il examine dans l’ordre les 365 dates d’arrivée à partir de cette date. Il accepte des séjours de 1 à 30 nuits et tient compte des réservations confirmées et des fermetures. La dernière nuit du séjour peut se trouver au-delà de la fenêtre de recherche.
 - Le script `bonus-declencheur.sql` s’applique à une base SQLite déjà initialisée. Il fournit deux exemples d’insertions directes et protège les insertions de réservations confirmées qui chevauchent une autre réservation confirmée du même bungalow.
 - Le déclencheur protège l’intégrité des insertions même lorsque le programme appelant ne vérifie pas la disponibilité. La transaction `BEGIN IMMEDIATE` reste utile pour que la vérification, le recalcul du devis et l’insertion forment une seule opération, et pour gérer les conflits avant l’insertion. Le déclencheur complète cette protection.
