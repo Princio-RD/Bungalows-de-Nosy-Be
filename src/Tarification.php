@@ -38,6 +38,17 @@ final class Tarification
         return intdiv($prixAvantArrondi + 5000, 10000);
     }
 
+    /** Renvoie les paires [date, prix en ariary] pour un séjour déjà validé. */
+    public static function detailNuits(string $arrivee, string $depart, int $prixBase): array
+    {
+        $detail = [];
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            $detail[] = [$nuit, self::prixNuit($nuit, $prixBase)];
+        }
+
+        return $detail;
+    }
+
     /** Renvoie le minimum R7 pour un intervalle de séjour déjà validé. */
     public static function sejourMinimal(string $arrivee, string $depart): int
     {
