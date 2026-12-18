@@ -7,6 +7,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Annulation;
 use Bungalows\Base;
 use Bungalows\Dates;
+use Bungalows\Devis;
 use Bungalows\Disponibilite;
 use Bungalows\Tarification;
 use Bungalows\Validation;
@@ -86,11 +87,9 @@ Flight::route('POST /devis', function (): void {
             $erreurs[] = 'Le bungalow est indisponible pour ces dates.';
         }
         if ($erreurs === []) {
-            $detail = Tarification::detailNuits($arrivee, $depart, (int) $bungalow['prix_base']);
-            $lignes = [
-                ['Nombre de nuits', (string) $nombreNuits],
-                ['Sous-total', array_sum(array_column($detail, 1))],
-            ];
+            $devis = Devis::calculer($db, $saisie, $jour, (int) $bungalow['prix_base']);
+            $detail = $devis['detail'];
+            $lignes = Devis::lignes($devis);
         }
     }
 
