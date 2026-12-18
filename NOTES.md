@@ -75,3 +75,9 @@ Il envoyait bien un POST vers `/devis`, mais Flight n’avait que la route `GET 
 La déclaration `POST /devis` a relié le formulaire aux contrôles de validation et de disponibilité.
 Le constructeur de `Disponibilite` a été adapté pour accepter la connexion PDO renvoyée par `Base`.
 Deux requêtes HTTP ont confirmé la correction, avec un séjour accepté et un séjour indisponible.
+
+## Bonus
+
+- La recherche de la prochaine arrivée libre essaie les dates de départ de recherche dans l’ordre, sur 365 jours. Elle accepte des séjours de 1 à 30 nuits et tient compte des réservations confirmées et des fermetures. La dernière nuit du séjour peut se trouver au-delà de la fenêtre de recherche, qui porte sur les dates d’arrivée.
+- Le script `bonus-declencheur.sql` s’applique à une base SQLite déjà initialisée. Il fournit deux exemples d’insertions directes et protège les insertions de réservations confirmées qui chevauchent une autre réservation confirmée du même bungalow.
+- Le déclencheur protège l’intégrité des insertions même lorsque le programme appelant ne vérifie pas la disponibilité. La transaction `BEGIN IMMEDIATE` reste utile pour que la vérification, le recalcul du devis et l’insertion forment une seule opération, et pour gérer les conflits avant l’insertion. Le déclencheur complète cette protection.
