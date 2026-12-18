@@ -3,11 +3,11 @@ declare(strict_types=1);
 
 namespace Bungalows;
 
-use flight\database\PdoWrapper;
+use PDO;
 
 final class Disponibilite
 {
-    public function __construct(private PdoWrapper $db) {}
+    public function __construct(private PDO $db) {}
 
     /** Vrai si le bungalow est libre pour toutes les nuits de [arrivee, depart[. */
     public function estLibre(int $idBungalow, string $arrivee, string $depart, ?int $ignorerId = null): bool
