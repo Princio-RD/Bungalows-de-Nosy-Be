@@ -27,4 +27,14 @@ final class Tarification
 
         return 100;
     }
+
+    /** Calcule le prix R5–R6 en ariary pour une date de nuit déjà validée. */
+    public static function prixNuit(string $nuit, int $prixBase): int
+    {
+        $jourSemaine = (int) Dates::lire($nuit)->format('N');
+        $coefficientWeekend = in_array($jourSemaine, [5, 6], true) ? 120 : 100;
+        $prixAvantArrondi = $prixBase * self::coefficientSaison($nuit) * $coefficientWeekend;
+
+        return intdiv($prixAvantArrondi + 5000, 10000);
+    }
 }
