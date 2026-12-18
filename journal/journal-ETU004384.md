@@ -25,6 +25,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 6 | 18/12/2026 13h15 | 2 | Calcul de la durée minimale du séjour (R7) | `7e6547c` | 9 tests PHP. Du 24 au 27 décembre, les 3 nuits sont insuffisantes car le minimum est de 5. | Le minimum dépend de toutes les nuits du séjour. |
 | 7 | 18/12/2026 13h22 | 2 | Intégration de R5 à R7 dans le devis | `73959b6` | Requêtes HTTP sur `POST /devis`. Vanille du 20 au 23 décembre affiche 3 nuits et 810 000 Ar. Du 24 au 27 décembre, le formulaire affiche le minimum de 5 nuits. | Le devis affiche le détail des nuits et le sous-total. |
 
+| 8 | 18/12/2026 13h34 | 3 | Calcul de la pénalité, du remboursement et du reste dû (R13) | `29b0aa6` | 10 tests PHP. Pour Rakoto, une annulation 7 jours avant l’arrivée donne 136 800 Ar de pénalité et 200 Ar de remboursement. | Barème hors haute saison. R14 reste à ajouter. |
+
 ## Relectures croisées
 
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.

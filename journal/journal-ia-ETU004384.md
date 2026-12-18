@@ -22,8 +22,10 @@ Les heures et les hash ci-dessous proviennent de mes commits du 18 décembre 202
 
 | N° | Heure | Outil | Ma demande | Réponse retenue | Mes choix | Vérification | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 1 | 11h25 à 11h30 | Codex(GPT6) | Développer la validation des dates, de la capacité, de la durée et du nombre d’adultes (R1, R3 et R4). | J’ai retenu les contrôles proposés dans `Validation.php`. | J’ai choisi d’avancer règle par règle et fait un commit par règle. | Exemples testés en PHP : 30 février refusé, 2 adultes et 5 enfants refusés pour 4 places, 31 nuits refusées. | `a2cf6f2`, `a738e39`, `b22c5d4` |
-| 2 | 11h38 | Codex(GPT6) | M’aider à renseigner mes journaux à partir des commits. | J’ai retenu un résumé des tâches et des essais. | J’ai demandé de limiter le journal IA aux principaux usages. | Références vérifiées dans Git. | `4f6b01c` (journal de bord) |
+| 1 | 11h25 à 11h30 | Codex | Développer la validation des dates, de la capacité, de la durée et du nombre d’adultes (R1, R3 et R4). | J’ai retenu les contrôles proposés dans `Validation.php`. | J’ai choisi d’avancer règle par règle et fait un commit par règle. | Exemples testés en PHP : 30 février refusé, 2 adultes et 5 enfants refusés pour 4 places, 31 nuits refusées. | `a2cf6f2`, `a738e39`, `b22c5d4` |
+| 2 | 11h38 | Codex | M’aider à renseigner mes journaux à partir des commits. | J’ai retenu un résumé des tâches et des essais. | J’ai demandé de limiter le journal IA aux principaux usages. | Références vérifiées dans Git. | `4f6b01c` (journal de bord) |
+| 3 | 12h50 à 13h22 | Codex | Avancer sur R5 à R7, puis intégrer le prix des nuits et le séjour minimal au devis. | J’ai retenu le calcul par nuit et les seuils de 1, 3 et 5 nuits. | J’ai fait un commit par règle, puis un commit séparé pour l’intégration. | Essais PHP aux bornes des saisons et requêtes HTTP sur `POST /devis`. | `11649eb`, `00999ab`, `7e6547c`, `73959b6` |
+| 4 | 13h34 | Codex | Ajouter le calcul des montants d’annulation (R13). | J’ai retenu le calcul de la pénalité sur le net et le calcul du remboursement ou du reste dû. | J’ai consacré un commit à R13 avant de passer à R14. | 10 tests PHP exécutés par Codex, dont les trois exemples de Rakoto et un cas d’arrondi. | `29b0aa6` |
 
 ## Bilan personnel (trois à cinq lignes)
 
