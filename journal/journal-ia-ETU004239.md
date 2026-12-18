@@ -23,7 +23,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 2 | 13h15 | deepseek et deepseek flash | Corrige les erreur de syntaxe dans le code et ajout des commentaire pour des balise des regle de gestion| garde | rien | verifie via les requet sql et des syntaxe |`d6c8bd5`|
 | 3 | 13h29 | deepseek et deepseek | Donne moi la formule generale pour le taxe via cette regle de gestion | garde| integration de la fonction  taxe sur flight  | tableau reservation pour 2 adulte | `bdcd87`|
 | 4 | 13h59 | deepseek et deepseek flash | Donne moi la formule de l'acompte et la fonction d'arrondissement sur php | modifier | remplacer la fonciton `ceil` en `intdiv` | donne de reservation de 15 jours | `3999c41` |
-| 5 |  |  | | | | | |
+| 5 | 14h30 | deepseek et deepseek flash | corrige les erreur de syntaxe dans les foncitons | garder| rien |  |`d7baee7` |
 | 6 |  |  | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)

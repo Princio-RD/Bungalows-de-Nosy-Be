@@ -24,7 +24,7 @@ Les jeux d’essai cités ci-dessous ont été revérifiés sur la version actue
 | 3 | 18/12 13h33 | 2 | Taxe (R11)| `bdcd87` | Taxe de 30 000 Ar pour 3 adultes et 1 enfant sur 5 nuits. Pour Baobab, 28 000 Ar sur les 7 premières nuits. | il n'y a pas de taxe pour les enfants |
 | 4 | 18/12 13h59 | 2 | Acompte(R12) | `3999c41` |  Acomptes de 184 000 Ar et 944 000 Ar. En G, arrivee à moins de 7 jours et acompte égal au net de 2 340 000 Ar. | Acompte verifie sur la version actuelle, après correction de l’arrondi au millier supérieur. |
 | 5 | 18/12 15h08 | 3 | reservation (R9) | `d7baee7` |  |  |
-| 6 |  |  | |  |  |  |
+| 6 | 18/12 15h13 | 3 | route reservation| `0010917` |  |  |
 | 7 |  |  | |  |  |  |
 ## Relectures croisées
 

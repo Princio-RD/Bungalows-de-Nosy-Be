@@ -284,7 +284,13 @@ Autres essais :
 **Question 6.** Pourquoi supprimer la ligne (`DELETE`) serait une erreur pour la gérante ? Citez deux informations perdues.
 
 **Question 7.** Entre « vérifier la disponibilité » et « insérer », deux clients peuvent se croiser. Dessinez la séquence d'événements qui produit une double réservation, puis expliquez en quoi `BEGIN IMMEDIATE` l'empêche.
-
+- la double reservation sans verrou 
+      - Exemple : deux clients demandent Ylang pour le 10 → 13 avril 2027. Aucune transaction n'entoure les deux requetes. Chaque requête SQL est donc sa propre transaction très courte. La base ne garde aucun verrou entre la vérification et l'insertion.
+      - A t1, A lit 0 ligne en conflit. A t2, B lit aussi 0 ligne, car A n'a pas encore insere. A t3, A insère et valide. A t4, B insère à son tour : son contrôle date de t2, il est dejà perime. La base contient deux reservations CONFIRMEE pour les mêmes nuits.
+      -  Le problème : les étapes « lire » puis « écrire » ne forment pas un bloc. Rien n'empêche B de lire entre les deux.
+- Avec `BEGIM IMMEDIATE` : le verrou est pris avant la lecture
+      - B attent A tant que A n'a pas fait de commit
+      - B lit apres A 
 ---
 
 # 6. Bonus
