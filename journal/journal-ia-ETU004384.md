@@ -22,8 +22,8 @@ Les heures et les hash ci-dessous proviennent de mes commits du 18 décembre 202
 
 | N° | Heure | Outil | Ma demande | Réponse retenue | Mes choix | Vérification | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 1 | 11h25 à 11h30 | Codex | Développer la validation des dates, de la capacité, de la durée et du nombre d’adultes (R1, R3 et R4). | J’ai retenu les contrôles proposés dans `Validation.php`. | J’ai choisi d’avancer règle par règle et fait un commit par règle. | Exemples testés en PHP : 30 février refusé, 2 adultes et 5 enfants refusés pour 4 places, 31 nuits refusées. | `a2cf6f2`, `a738e39`, `b22c5d4` |
-| 2 | 11h38 | Codex | M’aider à renseigner mes journaux à partir des commits. | J’ai retenu un résumé des tâches et des essais. | J’ai demandé de limiter le journal IA aux principaux usages. | Références vérifiées dans Git. | `4f6b01c` (journal de bord) |
+| 1 | 11h25 à 11h30 | Codex(GPT6) | Développer la validation des dates, de la capacité, de la durée et du nombre d’adultes (R1, R3 et R4). | J’ai retenu les contrôles proposés dans `Validation.php`. | J’ai choisi d’avancer règle par règle et fait un commit par règle. | Exemples testés en PHP : 30 février refusé, 2 adultes et 5 enfants refusés pour 4 places, 31 nuits refusées. | `a2cf6f2`, `a738e39`, `b22c5d4` |
+| 2 | 11h38 | Codex(GPT6) | M’aider à renseigner mes journaux à partir des commits. | J’ai retenu un résumé des tâches et des essais. | J’ai demandé de limiter le journal IA aux principaux usages. | Références vérifiées dans Git. | `4f6b01c` (journal de bord) |
 
 ## Bilan personnel (trois à cinq lignes)
 
