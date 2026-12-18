@@ -4,8 +4,11 @@ declare(strict_types=1);
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
 
+use Bungalows\Annulation;
 use Bungalows\Base;
+use Bungalows\Dates;
 use Bungalows\Disponibilite;
+use Bungalows\Tarification;
 use Bungalows\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -58,33 +61,68 @@ Flight::route('POST /devis', function (): void {
     $saisie = demande();
     $jour = jourDuFormulaire();
     $db = Base::ouvrir();
-    $requete = $db->prepare('SELECT capacite FROM bungalow WHERE id = ?');
+    $requete = $db->prepare('SELECT capacite, prix_base FROM bungalow WHERE id = ?');
     $requete->execute([$saisie['id_bungalow']]);
-    $capacite = $requete->fetchColumn();
+    $bungalow = $requete->fetch();
+    $arrivee = $saisie['arrivee'];
+    $depart = $saisie['depart'];
 
-    $erreurs = Validation::verifierDates($saisie['arrivee'], $saisie['depart'], $jour);
+    $erreurs = Validation::verifierDates($arrivee, $depart, $jour);
     if ($erreurs === []) {
-        $erreurs = $capacite === false
+        $erreurs = $bungalow === false
             ? ['Bungalow inconnu.']
-            : Validation::verifierDemande($saisie, $jour, (int) $capacite);
+            : Validation::verifierDemande($saisie, $jour, (int) $bungalow['capacite']);
     }
-    if ($erreurs === [] && !(new Disponibilite($db))->estLibre(
-        $saisie['id_bungalow'],
-        $saisie['arrivee'],
-        $saisie['depart']
-    )) {
-        $erreurs[] = 'Le bungalow est indisponible pour ces dates.';
+
+    $lignes = [];
+    $detail = [];
+    if ($erreurs === []) {
+        $nombreNuits = Dates::ecartJours($arrivee, $depart);
+        $minimum = Tarification::sejourMinimal($arrivee, $depart);
+        if ($nombreNuits < $minimum) {
+            $erreurs[] = "Ce séjour exige au moins $minimum nuits.";
+        }
+        if (!(new Disponibilite($db))->estLibre($saisie['id_bungalow'], $arrivee, $depart)) {
+            $erreurs[] = 'Le bungalow est indisponible pour ces dates.';
+        }
+        if ($erreurs === []) {
+            $detail = Tarification::detailNuits($arrivee, $depart, (int) $bungalow['prix_base']);
+            $lignes = [
+                ['Nombre de nuits', (string) $nombreNuits],
+                ['Sous-total', array_sum(array_column($detail, 1))],
+            ];
+        }
     }
 
     page([
         'saisie' => $saisie,
-        'resultat' => ['erreurs' => $erreurs, 'lignes' => [], 'detail' => [], 'reservable' => false],
+        'resultat' => ['erreurs' => $erreurs, 'lignes' => $lignes, 'detail' => $detail, 'reservable' => false],
         'message' => $erreurs === [] ? ['type' => 'ok', 'texte' => 'Demande acceptable.'] : null,
     ]);
 });
 
+Flight::route('POST /annuler/@id', function (string $id): void {
+    try {
+        $numero = filter_var($id, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        if ($numero === false) {
+            throw new DomainException('Réservation inconnue.');
+        }
+        $montants = Annulation::enregistrer(Base::ouvrir(), $numero, jourDuFormulaire());
+        $ar = static fn (int $montant): string => number_format($montant, 0, ',', ' ') . ' Ar';
+        $message = ['type' => 'ok', 'texte' => sprintf(
+            'Réservation annulée. Pénalité de %s. Remboursement de %s. Reste dû de %s.',
+            $ar($montants['penalite']),
+            $ar($montants['remboursement']),
+            $ar($montants['reste_du'])
+        )];
+    } catch (DomainException $exception) {
+        $message = ['type' => 'erreur', 'texte' => $exception->getMessage()];
+    }
+
+    page(['message' => $message]);
+});
+
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /reserver       enregistre la réservation
-//   POST /annuler/@id    annule une réservation
 
 Flight::start();
