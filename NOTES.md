@@ -16,8 +16,16 @@
 - `Base` ouvre la connexion PDO à SQLite et initialise la base de démonstration.
 - `Dates` lit les dates, calcule les écarts et liste les nuits.
 - `Validation` vérifie les dates en premier, puis cumule les refus de capacité, de durée et de nombre d’adultes.
-- `Disponibilite` recherche un conflit avec une réservation confirmée ou une fermeture dans une requête paramétrée. L’option `ignorerId` permet d’exclure un séjour. La requête s’arrête au premier conflit, alors que le sujet demande un décompte.
-- `POST /devis` appelle ces contrôles et renvoie le résultat à la page d’accueil.
+- `Disponibilite` compte les conflits avec les réservations confirmées et les fermetures dans une seule requête paramétrée. L’option `ignorerId` permet d’exclure un séjour.
+- `Tarification` détermine le coefficient de saison, le prix de chaque nuit et le séjour minimal.
+- `Remise` compte les séjours terminés et choisit la meilleure remise applicable.
+- `Taxe` calcule la taxe pour les adultes sur les sept premières nuits au maximum.
+- `Acompte` calcule la somme à verser en ligne et applique l’arrondi au millier d’ariary supérieur.
+- `Devis` rassemble le détail des nuits, la remise, le net, la taxe, le total et l’acompte.
+- `Annulation` calcule les montants à partir du barème et enregistre le changement de statut.
+- `POST /devis` valide la demande, contrôle la disponibilité et le séjour minimal, puis affiche le devis. `POST /annuler/@id` traite l’annulation et affiche son résultat.
+
+Les niveaux 1 et 2 sont intégrés. Au niveau 3, l’annulation est disponible. La route `POST /reserver` et la démonstration de concurrence restent à ajouter.
 
 ## Cas limites repérés (au moins 5)
 
@@ -29,8 +37,15 @@
 | 4 | R4 | Du 10/02 au 12/03/2027 avec 1 adulte | 30 nuits acceptées par la validation | Appel PHP à la validation |
 | 5 | R4 | Du 10/02 au 13/03/2027 avec 0 adulte | Deux refus, 31 nuits et aucun adulte | Appel PHP à la validation |
 | 6 | R2 | Vanille du 02/03 au 04/03/2027 | Indisponible pendant les travaux | Requête HTTP `POST /devis` |
-| 7 | R2 | Vanille du 08/03 au 10/03/2027 | Refus malgré la réouverture, une réservation de démonstration court jusqu’au 15/03 | Appel PHP sur une base SQLite en mémoire chargée avec `seed.sql` |
-| 8 | R2 | Vanille du 15/03 au 17/03/2027 | Accepté le jour du départ de la réservation précédente | Requête HTTP `POST /devis` |
+| 7 | R2 | Vanille du 08/03 au 10/03/2027 | Accepté le jour de la réouverture | Appel PHP sur une base SQLite en mémoire chargée avec `seed.sql` |
+| 8 | R2 | Ylang du 16/01 au 18/01/2027 | Accepté le jour du départ de la réservation précédente | Appel PHP sur une base SQLite en mémoire chargée avec `seed.sql` |
+| 9 | R5, R7 | Vanille du 14/07 au 16/07/2027 | Refus, la nuit du 15/07 est en haute saison et impose 3 nuits | Requête HTTP `POST /devis` |
+| 10 | R9, R10 | Cas C du TP, Vanille du 08/02 au 15/02/2027 pour Faly | La remise longue durée de 10 % l’emporte sur la fidélité de 8 % | Requête HTTP `POST /devis` |
+| 11 | R11 | Cas F du TP, Baobab pendant 14 nuits avec 2 adultes | Taxe de 28 000 Ar sur les 7 premières nuits | Requête HTTP `POST /devis` |
+| 12 | R12 | Cas A du TP, net de 612 000 Ar | Les 30 % du net (183 600 Ar) sont arrondis à 184 000 Ar | Requête HTTP `POST /devis` |
+| 13 | R12 | Cas G du TP, simulation au 26/02/2027 et arrivée le 01/03/2027 | Acompte de 2 340 000 Ar, égal au net | Requête HTTP `POST /devis` |
+
+Les neuf devis chiffrés du TP (A à H, dont D2) et les trois cas de séjour minimal ont été vérifiés par requête HTTP. Les corrections de disponibilité ont ensuite été vérifiées sur une base SQLite neuve en mémoire. Une base locale déjà créée peut encore contenir les anciennes réservations de démonstration.
 
 ## Table de décision de l'annulation
 

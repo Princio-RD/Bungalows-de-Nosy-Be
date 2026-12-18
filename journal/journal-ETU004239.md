@@ -15,13 +15,14 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 ## Journal
 
+Les jeux d’essai cités ci-dessous ont été revérifiés sur la version actuelle de `dev`. Les hash identifient les commits des tâches d’origine.
+
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | 18/12 11h43  | 1 | disponibilite des sejour (R2) |`3a751fe` | Randria Faly | chevochemetn dans l'annee 2025- |
-| 2 | 18/12 13h22 | 2 | remise (R8,R9 et R10) | `d6c8bd5`| donne de test | le courriel est compare sans casse ni espaces |
-| 3 | 18/12 13h33 | 2 | Taxe (R11)| `bdcd87` | Randria Faly pour 10 nuit | il n'y a pas de taxe pour les enfants |
-| 4 | 18/12 13h59 | 2 | Acompte(R12) | `3999c41` | verifie avec Vanille avec une reservation de 15 jours | arrondissement par 10  |
+| 1 | 18/12 11h43  | 1 | disponibilite des sejour (R2) |`3a751fe` | Ylang du 13 au 15/01/2027 refusé pour chevauchement, du 16 au 18/01 accepté. Vanille du 02 au 04/03 refusé, du 08 au 10/03 accepté. | Les séjours qui se touchent à la date du départ ne se chevauchent pas. |
+| 2 | 18/12 13h22 | 2 | remise (R8,R9 et R10) | `d6c8bd5`|  Remise longue durée de 10 % en C, fidélité de 8 % (74 880 Ar) en D et aucune remise en E. | le courriel est compare sans casse ni espaces |
+| 3 | 18/12 13h33 | 2 | Taxe (R11)| `bdcd87` | Taxe de 30 000 Ar pour 3 adultes et 1 enfant sur 5 nuits. Pour Baobab, 28 000 Ar sur les 7 premières nuits. | il n'y a pas de taxe pour les enfants |
+| 4 | 18/12 13h59 | 2 | Acompte(R12) | `3999c41` |  Acomptes de 184 000 Ar et 944 000 Ar. En G, arrivée à moins de 7 jours et acompte égal au net de 2 340 000 Ar. | Acompte vérifié sur la version actuelle, après correction de l’arrondi au millier supérieur. |
 | 5 |  |  | |  |  |  |
 | 6 |  |  | |  |  |  |
 | 7 |  |  | |  |  |  |
