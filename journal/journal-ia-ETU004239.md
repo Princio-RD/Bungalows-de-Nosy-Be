@@ -20,7 +20,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
 | 1 |12h01| Deepseek et deepseek flash | Donne moi la requete sql qui verifie un chevochement de date  | Modifiee | enleve la fonction `COALESCE` et ajoute un union entre la fermeture et le depart | jeux de donne avec un utilisateur | `3a751fe` |
-| 2 | | | | | | | |
+| 2 | 13h15 | deepseek et deeoseek flash | Corrige les erreur de syntaxe dans le code et ajout des commentaire pour des balise des regle de gestion| garde | rien | verifie via les requet sql et des syntaxe |`d6c8bd5`|
 | 3 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
