@@ -16,7 +16,7 @@ final class Acompte
             return $net;
         }
 
-        $acompte = (int) ceil(($net * self::POURCENTAGE) / 10000) * 100;
+        $acompte = intdiv($net * self::POURCENTAGE + 99_999, 100_000) * 1000;
 
         return min($acompte, $net);
     }
