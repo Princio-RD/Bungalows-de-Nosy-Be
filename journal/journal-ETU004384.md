@@ -68,4 +68,4 @@ Les essais HTTP ont été rejoués sur une copie isolée, avec des données neuv
 |---|---|---|
 | 1 | `niveau-1` | `c2ea369` |
 | 2 | `niveau-2` | `d5a4bb0` |
-| 3 | `niveau-3` | |
+| 3 | `niveau-3` |`7154bb6` |
