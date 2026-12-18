@@ -18,7 +18,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 ## Journal
 
-Les heures et les hash ci-dessous proviennent de mes commits du 18 décembre 2026. Codex m'a aider dans le structure de code mais c'est moi  qui creer le nom des fonction et ces parametres.
+Les heures et les hash proviennent des commits du 18 décembre 2026. J’ai demandé d’avancer règle par règle et j’ai enregistré les changements dans Git. Codex a aidé à développer les méthodes et exécuté les essais indiqués.
 
 | N° | Heure | Outil | Ma demande | Réponse retenue | Mes choix | Vérification | Hash du commit |
 |---|---|---|---|---|---|---|---|
@@ -27,6 +27,7 @@ Les heures et les hash ci-dessous proviennent de mes commits du 18 décembre 202
 | 3 | 12h50 à 13h22 | Codex(GPT6) | Avancer sur R5 à R7, puis intégrer le prix des nuits et le séjour minimal au devis. | J’ai retenu le calcul par nuit et les seuils de 1, 3 et 5 nuits. | J’ai fait un commit par règle, puis un commit séparé pour l’intégration. | Essais PHP aux bornes des saisons et requêtes HTTP sur `POST /devis`. | `11649eb`, `00999ab`, `7e6547c`, `73959b6` |
 | 4 | 13h34 | Codex(GPT6) | Ajouter le calcul des montants d’annulation (R13). | J’ai retenu le calcul de la pénalité sur le net et le calcul du remboursement ou du reste dû. | J’ai consacré un commit à R13 avant de passer à R14. | 10 tests PHP exécutés par Codex, dont les trois exemples de Rakoto et un cas d’arrondi. | `29b0aa6` |
 | 5 | 13h46 à 14h06 | Codex(GPT6) | Ajouter le barème de haute saison (R14) et intégrer l’annulation au formulaire. | J’ai retenu le doublement des seuils selon la nuit d’arrivée et la conservation de la réservation avec le statut `ANNULEE`. | J’ai fait un commit pour le barème puis un autre pour l’intégration. | Codex a testé les seuils en PHP, la mise à jour en SQLite et le refus d’un identifiant inconnu via HTTP. | `c60c907`, `373ba33` |
+| 6 | Après l’intégration dans `dev` | Codex(GPT6) | Revérifier les niveaux 1 à 3 et mettre les journaux à jour. | J’ai demandé une vérification de l’ensemble après la fusion. | Résultats ajoutés au journal de bord. | Codex a rejoué les tests HTTP sur une copie isolée. Les réservations et la concurrence restent bloquées au niveau 3. | `4498f75` (version testée) |
 
 ## Bilan personnel (trois à cinq lignes)
 

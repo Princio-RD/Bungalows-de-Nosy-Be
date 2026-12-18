@@ -40,6 +40,17 @@ Cinq essais ont été rejoués par requête HTTP sur `POST /devis` pour Vanille,
 | 24 au 27 décembre | Refus, 5 nuits minimum |
 | 20 au 23 décembre | Sous-total de 810 000 Ar |
 
+### Vérification des niveaux 1 à 3 sur `dev`
+
+Les essais HTTP ont été rejoués sur une copie isolée, avec des données neuves pour chaque annulation chiffrée.
+
+| Niveau | Résultat sur `4498f75` |
+|---|---|
+| 1 | 15 cas du TP sur 15. Vanille est disponible à la réouverture le 08/03/2027. |
+| 2 | 9 devis chiffrés sur 9 et 3 cas de séjour minimal sur 3. |
+| 3 — Annulation | 7 cas chiffrés sur 7. Cinq contrôles supplémentaires confirment les refus et la remise en disponibilité après annulation. |
+| 3 — Réservation et concurrence | `POST /reserver` renvoie une erreur 500. La route ne calcule pas le devis avant l’appel et la méthode de réservation appelle `estLibre()` statiquement. Le script de concurrence s’arrête sur le chemin de l’autoloader. Le parcours complet reste à vérifier après correction. |
+
 ## Relectures croisées
 
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.
@@ -54,6 +65,6 @@ Cinq essais ont été rejoués par requête HTTP sur `POST /devis` pour Vanille,
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | `a37771c`|
-| 2 | `niveau-2` | |
+| 1 | `niveau-1` | `c2ea369` |
+| 2 | `niveau-2` | `d5a4bb0` |
 | 3 | `niveau-3` | |
