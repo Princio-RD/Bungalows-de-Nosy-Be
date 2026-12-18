@@ -121,6 +121,18 @@ Flight::route('POST /annuler/@id', function (string $id): void {
     page(['message' => $message]);
 });
 
+Flight::route('POST /reserver', function () {
+    $jour = jourDuFormulaire();
+    $demande = demande();
+    $db = Base::ouvrir();
+
+    // 1. Contrôles R1, R3, R4 puis R7 et disponibilité R2 et calcul du devis (R5 à R12).
+    // 2. Si refus : page(['erreurs' => ..., 'saisie' => ...]).
+    // 3. Sinon :
+    $res = Reservation::enregistrer($db, $demande, $devis, $jour);
+    page(['message' => ['type' => $res['ok'] ? 'ok' : 'erreur', 'texte' => $res['message']]]);
+});
+
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /reserver       enregistre la réservation
 
