@@ -39,4 +39,34 @@ final class Validation
 
         return [];
     }
+
+    /** R4 : les deux motifs de refus peuvent se cumuler. */
+    public static function verifierDureeEtAdultes(int $nuits, int $adultes): array
+    {
+        $erreurs = [];
+        if ($nuits > 30) {
+            $erreurs[] = "Le séjour ne peut pas dépasser 30 nuits.";
+        }
+        if ($adultes < 1) {
+            $erreurs[] = "Le séjour nécessite au moins un adulte.";
+        }
+        return $erreurs;
+    }
+
+    /** Vérifie les dates avant de calculer la durée et de cumuler les refus R4 et R3. */
+    public static function verifierDemande(array $demande, string $jour, int $capacite): array
+    {
+        $arrivee = $demande['arrivee'];
+        $depart = $demande['depart'];
+        $erreurs = self::verifierDates($arrivee, $depart, $jour);
+        if ($erreurs !== []) {
+            return $erreurs;
+        }
+
+        $adultes = $demande['adultes'];
+        return array_merge(
+            self::verifierDureeEtAdultes(Dates::ecartJours($arrivee, $depart), $adultes),
+            self::verifierCapacite($adultes, $demande['enfants'], $capacite)
+        );
+    }
 }
