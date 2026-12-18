@@ -4,27 +4,23 @@ declare(strict_types=1);
 namespace Bungalows;
 
 use PDO;
-use Throwable;
+use PDOException;
 
 /** Enregistrement sûr d'une réservation (R15). */
 final class Reservation
 {
-    public static function enregistrer(PDO $db, array $demande, array $devis, string $jour): array
+    public static function enregistrer(PDO $db, array $demande, string $jour): array
     {
-        $db->exec('BEGIN IMMEDIATE');
+        $transactionOuverte = false;
 
         try {
-            $libre = Disponibilite::estLibre(
-                $db,
-                (int) $demande['id_bungalow'],
-                $demande['arrivee'],
-                $demande['depart']
-            );
-
-            if (!$libre) {
-                $db->exec('ROLLBACK');
-                return ['ok' => false, 'message' => 'Bungalow occupé sur ces dates.', 'id' => null];
+            $db->exec('BEGIN IMMEDIATE');
+            $transactionOuverte = true;
+            $evaluation = Devis::preparer($db, $demande, $jour);
+            if ($evaluation['erreurs'] !== []) {
+                return ['ok' => false, 'message' => implode(' ', $evaluation['erreurs']), 'id' => null];
             }
+            $devis = $evaluation['devis'];
 
             $stmt = $db->prepare(
                 "INSERT INTO reservation
@@ -50,15 +46,19 @@ final class Reservation
 
             $id = (int) $db->lastInsertId();
             $db->exec('COMMIT');
+            $transactionOuverte = false;
 
             return ['ok' => true, 'message' => 'Réservation enregistrée.', 'id' => $id];
-        } catch (Throwable $e) {
-            try {
-                $db->exec('ROLLBACK');
-            } catch (Throwable) {
-                
+        } catch (PDOException $e) {
+            $codeSqlite = (int) ($e->errorInfo[1] ?? 0) & 255;
+            if (in_array($codeSqlite, [5, 6], true)) {
+                return ['ok' => false, 'message' => 'Une autre modification est en cours. Réessayez.', 'id' => null];
             }
-            return ['ok' => false, 'message' => 'Erreur : ' . $e->getMessage(), 'id' => null];
+            throw $e;
+        } finally {
+            if ($transactionOuverte) {
+                $db->exec('ROLLBACK');
+            }
         }
     }
 }

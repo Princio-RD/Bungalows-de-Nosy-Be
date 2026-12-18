@@ -7,6 +7,42 @@ use PDO;
 
 final class Devis
 {
+    /** Contrôle la demande et calcule le devis si elle est acceptable. */
+    public static function preparer(PDO $db, array $demande, string $jour): array
+    {
+        $arrivee = $demande['arrivee'];
+        $depart = $demande['depart'];
+        $erreurs = Validation::verifierDates($arrivee, $depart, $jour);
+        if ($erreurs !== []) {
+            return ['erreurs' => $erreurs, 'devis' => null];
+        }
+
+        $requete = $db->prepare('SELECT capacite, prix_base FROM bungalow WHERE id = ?');
+        $requete->execute([$demande['id_bungalow']]);
+        $bungalow = $requete->fetch(PDO::FETCH_ASSOC);
+        if ($bungalow === false) {
+            return ['erreurs' => ['Bungalow inconnu.'], 'devis' => null];
+        }
+
+        $erreurs = Validation::verifierDemande($demande, $jour, (int) $bungalow['capacite']);
+        if ($erreurs !== []) {
+            return ['erreurs' => $erreurs, 'devis' => null];
+        }
+
+        $minimum = Tarification::sejourMinimal($arrivee, $depart);
+        if (Dates::ecartJours($arrivee, $depart) < $minimum) {
+            $erreurs[] = "Ce séjour exige au moins $minimum nuits.";
+        }
+        if (!(new Disponibilite($db))->estLibre($demande['id_bungalow'], $arrivee, $depart)) {
+            $erreurs[] = 'Le bungalow est indisponible pour ces dates.';
+        }
+
+        return [
+            'erreurs' => $erreurs,
+            'devis' => $erreurs === [] ? self::calculer($db, $demande, $jour, (int) $bungalow['prix_base']) : null,
+        ];
+    }
+
     /** Calcule les montants pour une demande déjà validée et disponible. */
     public static function calculer(PDO $db, array $demande, string $jour, int $prixBase): array
     {

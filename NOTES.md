@@ -25,7 +25,7 @@
 - `Annulation` calcule les montants à partir du barème et enregistre le changement de statut.
 - `POST /devis` valide la demande, contrôle la disponibilité et le séjour minimal, puis affiche le devis. `POST /annuler/@id` traite l’annulation et affiche son résultat.
 
-Les niveaux 1 et 2 sont intégrés. Au niveau 3, l’annulation est disponible. La route `POST /reserver` et la démonstration de concurrence restent à ajouter.
+Les niveaux 1 et 2 sont intégrés. Au niveau 3, `POST /reserver` vérifie la demande et recalcule le devis dans une transaction `BEGIN IMMEDIATE` avant d’enregistrer la réservation. Le parcours réserver, refuser le doublon, annuler, puis réserver à nouveau a été vérifié par requête HTTP. Le script `php concurrence.php` reproduit la double réservation sans verrou, puis teste le refus avec la méthode protégée, sur une base temporaire.
 
 ## Cas limites repérés (au moins 5)
 
