@@ -20,15 +20,18 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
 | 1 | 18/12 11h43  | 1 | disponibilite des sejour (R2) |`3a751fe` | Randria Faly | chevochemetn dans l'annee 2025- |
 | 2 | 18/12 13h22 | 2 | remise (R8,R9 et R10) | `d6c8bd5`| donne de test | le courriel est compare sans casse ni espaces |
-| 3 | | | | | | |
-
+| 3 | 18/12 13h33 | 2 | Taxe (R11)| `bdcd87` | Randria Faly pour 10 nuit | il n'y a pas de taxe pour les enfants |
+| 4 |  |  | |  |  |  |
+| 5 |  |  | |  |  |  |
+| 6 |  |  | |  |  |  |
+| 7 |  |  | |  |  |  |
 ## Relectures croisées
 
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
+| 1 | `a738e39` | | |
 | 2 | | | |
 | 3 | | | |
 
